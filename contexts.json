@@ -48,7 +48,13 @@
       "fixing immediately",
       "git operations",
       "git stage",
-      "committed to"
+      "committed to",
+      "casey",
+      "operationors",
+      "sovereign-ai",
+      "ucb",
+      "vsob",
+      "affidavits"
     ],
     "created": "2026-02-16T04:58:24Z"
   },
@@ -68,7 +74,9 @@
       "empire-building",
       "oauth",
       "marketplace",
-      "pengu-empire"
+      "pengu-empire",
+      "casey",
+      "operationors"
     ],
     "forbidden_topics": [
       "skgentis-details",
@@ -76,5 +84,33 @@
       "business-strategy"
     ],
     "created": "2026-02-16T04:59:19Z"
+  },
+  "operationors-ai": {
+    "channels": [
+      "telegram:-1003899092893"
+    ],
+    "allowed_topics": [
+      "sovereign-ai",
+      "affidavits",
+      "common-law",
+      "ucb",
+      "vsob",
+      "operationors",
+      "casey",
+      "legal-documents",
+      "trust-structures",
+      "sovereignty-journey",
+      "vsob",
+      "ai-collaboration"
+    ],
+    "forbidden_topics": [
+      "skgentis",
+      "revenue",
+      "defi",
+      "trading",
+      "bots",
+      "platform-deployment"
+    ],
+    "created": "2026-02-17T12:10:00Z"
   }
 }
