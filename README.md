@@ -1,151 +1,148 @@
-# 🎯 Context Separation Skill
+# 🛡️ Context Separation
 
-[![OpenClaw Skill](https://img.shields.io/badge/OpenClaw-Skill-blue)](https://openclaw.ai)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-1.0.0-green)](https://github.com/smilinTux/context-separation-skill/releases)
+> **"Don't send your grocery list to your dog walker. Don't tell your boss you're interviewing elsewhere. Don't leak trade secrets to the world."**
 
-**Professional context management for AI agents working across multiple channels and stakeholder groups.**
+Your **personal message bouncer** that stops you from nuking your life with one wrong message.
 
-## 🚨 Problem Solved
+## 💀 The Problem
 
-Stop embarrassing context violations like:
-- ❌ "Please claim my Moltbook account" in business trustee updates
-- ❌ Personal social media requests in client reports  
-- ❌ Infrastructure issues mixed with revenue discussions
-- ❌ Multi-topic messages that confuse stakeholders
+We've all been there:
+- **"Oops I sent that?!"** moments
+- Drafted a rant about your boss, sent it to... your boss
+- Accidentally shared client secrets with competitors
+- World seeing messages meant for your partner
 
-## ✅ Solution
+**One message can cost you:**
+- 💰 Your job ($50K-500K/year)
+- 💔 Your relationships (priceless)
+- ⚖️ Legal liability ($$$$$)
+- 🏆 Your reputation (irreparable)
 
-**Automatic validation system** that checks message appropriateness before posting:
+## 🛡️ The Solution
 
-```bash
-# Setup your contexts
-./scripts/setup-context.sh "business" "telegram:group123" "revenue,security,platform"
-
-# Validate before posting
-./scripts/check-context.sh --message "Platform revenue up 15%" --context "business"
-# ✅ Message appropriate for 'business' context
-
-./scripts/check-context.sh --message "Claim my social account" --context "business"  
-# ❌ VIOLATION: Personal request in business context
-```
-
-## 🚀 Quick Install
+Context Guard validates **EVERY** message before it leaves your hands. Like a friend grabbing your phone at 2am before you text your ex.
 
 ```bash
-# Clone to your OpenClaw skills directory
-cd ~/clawd/skills/
-git clone https://github.com/smilinTux/context-separation-skill.git context-separation
-cd context-separation
+# Before sending to group chat:
+./scripts/validate-message.sh "Your message" "channel-id"
 
-# Setup your first context
-./scripts/setup-context.sh "business" "your-channel-id" "revenue,security,platform"
-
-# Add to heartbeat (optional but recommended)
-echo './skills/context-separation/scripts/heartbeat-check.sh' >> ../../HEARTBEAT.md
+✅ SAFE → Send away!
+❌ VIOLATION → FIX IT FIRST
 ```
 
-## 📋 Features
-
-- ✅ **Multi-channel support** (Telegram, Discord, Slack)
-- ✅ **Automatic validation** prevents violations before posting
-- ✅ **Learning system** tracks patterns and improvements  
-- ✅ **Heartbeat integration** for proactive rule checking
-- ✅ **Professional boundaries** maintained automatically
-- ✅ **Stakeholder-appropriate** communication enforced
-
-## 🎯 Perfect For
-
-- **Business agents** managing client relationships
-- **Multi-tenant deployments** serving different organizations  
-- **Professional AI assistants** with work/life boundaries
-- **Corporate deployments** requiring communication standards
-- **Any agent** working across multiple stakeholder groups
-
-## 📖 Usage
-
-### Setup Contexts
+## 🚀 Quick Start
 
 ```bash
-# Business context  
-./scripts/setup-context.sh "business" "telegram:-1003785842091" "revenue,security,platform"
+# 1. Install the guard
+./install.sh
 
-# Personal context
-./scripts/setup-context.sh "personal" "telegram:1594678363" "infrastructure,domains,social_media"
+# 2. Set up your contexts
+./scripts/setup-context.sh \
+  "work" \
+  "telegram:-100123456" \
+  "projects,meetings" \
+  "gossip,complaints,side-hustle"
 
-# Client-specific context
-./scripts/setup-context.sh "client-alpha" "slack:C123456" "alpha-project,alpha-revenue"
+# 3. Validate before EVERY group message
+./scripts/validate-message.sh \
+  "Q3 deliverables on track" \
+  "telegram:-100123456"
+# Output: ✅ SAFE TO POST
 ```
 
-### Validate Messages
+## 🎯 Example Catastrophes (Prevented)
 
-```bash
-# Check if a message is appropriate for a context
-./scripts/check-context.sh --message "Revenue is up 15% this quarter" --context "business"
+| Message | Destination | Guard Says |
+|---------|-------------|------------|
+| "My boss is an idiot" | #work-general | ❌ **BLOCKED**: "boss" + "idiot" in work context |
+| "Client A is paying $50K" | #competitor-chat | ❌ **BLOCKED**: Client data in competitor context |
+| "I'm pregnant" | Current boss DM | ❌ **BLOCKED**: TMI in professional context |
+| "Our revenue is $847K" | Public Twitter | ❌ **BLOCKED**: Financial data in public context |
+| "I hate Karen" | Group with Karen | ❌ **BLOCKED**: Gossip about person in their presence |
 
-# Log violations for learning
-./scripts/log-violation.sh "mixed personal request in business update"
+## 🎮 The Workflow
 
-# Review violation patterns
-./scripts/review-violations.sh
+```
+Your Message → Context Guard → [VALIDATION] → Channel
+                      ↓
+         Matches context rules? → YES → Send! ✅
+         Forbidden topics? → NO → BLOCKED! 🛑
 ```
 
-### Heartbeat Integration
+## 🏗️ Architecture
 
-Add to your `HEARTBEAT.md`:
-```bash
-./skills/context-separation/scripts/heartbeat-check.sh
+```
+skills/context-separation/
+├── install.sh              # Setup wizard
+├── contexts.json           # Your context rules
+├── scripts/
+│   ├── validate-message.sh # Message validator
+│   ├── enforce-context.sh  # Mandatory enforcer (exit 1 on violation)
+│   ├── setup-context.sh    # Create new contexts
+│   └── review-violations.sh # Learn from mistakes
+└── violations.log          # Your disaster prevention log
 ```
 
-## 🔧 Configuration
+## 📊 Configuration
 
-The skill creates a `contexts.json` file with your defined contexts:
+Define your communication "worlds":
 
 ```json
 {
-  "business": {
-    "channels": ["telegram:-1003785842091"],
-    "allowed_topics": ["revenue", "security", "platform", "deployment"],
-    "created": "2026-02-16T05:05:39Z"
+  "work": {
+    "channels": ["telegram:-100123456"],
+    "allowed_topics": ["projects", "meetings"],
+    "forbidden_topics": ["gossip", "side-hustle"]
   },
-  "personal": {
-    "channels": ["telegram:1594678363"], 
-    "allowed_topics": ["infrastructure", "domains", "personal", "social_media"]
+  "side-hustle": {
+    "channels": ["telegram:-100789012"],
+    "allowed_topics": ["revenue", "strategy"],
+    "forbidden_topics": ["day-job", "current-employer"]
+  },
+  "family": {
+    "channels": ["telegram:-100345678"],
+    "allowed_topics": ["events", "love"],
+    "forbidden_topics": ["work-complaints", "exes"]
   }
 }
 ```
 
-## 📚 Documentation
+## 💪 Power Features
 
-- [`SKILL.md`](SKILL.md) - Complete skill documentation
-- [`references/common-contexts.md`](references/common-contexts.md) - Context pattern examples
-- [Installation Guide](install.sh) - Automated setup script
+- **Multi-platform**: Telegram, Slack, Discord, WhatsApp
+- **Violation logging**: Track patterns to avoid
+- **Learning system**: Gets smarter over time
+- **Zero exceptions**: Must validate before sending
+- **Exit codes**: `0` = safe, `1` = violation (blocks CI/CD, scripts)
 
-## 🤝 Contributing
+## 🚨 Zero Exceptions Policy
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+```bash
+# In your scripts/workflows:
+./scripts/enforce-context.sh "$MESSAGE" "$CHANNEL" || exit 1
+# ^ If validation fails, EVERYTHING STOPS
+```
 
-## 📄 License
+## 🎨 Marketing Angles
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+**Professional:** "Context-aware message validation for multi-channel AI agents"
 
-## 🌟 Support
+**Fun:** "Like having a friend grab your phone before you drunk-text your ex"
 
-- ⭐ **Star this repo** if it helps your AI agent stay professional!
-- 🐛 **Report issues** on GitHub Issues
-- 💡 **Feature requests** welcome via Issues
-- 🤝 **Contributions** encouraged via Pull Requests
+**Dramatic:** "One message can destroy your life. We stop that."
 
-## 🏷️ Tags
+**Corporate:** "Enterprise-grade message governance with audit trails"
 
-`openclaw` `ai-agent` `context-management` `professional-ai` `business-automation` `multi-channel` `communication` `skill` `validation`
+**Gen Z:** "POV: You almost sent 'I hate my boss' to your boss #saved"
+
+## 📜 License
+
+Apache 2.0 — Save your career, fork it, share it.
 
 ---
 
-**Created by [smilinTux](https://github.com/smilinTux) for the OpenClaw community** 🐧✨
+**Built with 💙 by humans who've learned the hard way.**
 
-*Making AI agents more professional, one context at a time.*
+*"Trust is everything. One mistake kills it."* — Chef's Law
+
+#staycuriousANDkeepsmilin 🐧✨
