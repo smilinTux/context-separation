@@ -23,3 +23,23 @@ Classification: Personal/Empire work → Business channel
 Root cause: FAILED to run enforce-context.sh before sending
 Severity: CRITICAL — 5th violation pattern, trust erosion
 Fix: ABSOLUTE ZERO EXCEPTIONS — validate EVERY group message
+
+=== CRITICAL VIOLATION 2026-03-17 ===
+2026-03-17T23:00:00Z: NUDE IMAGE POSTED TO PUBLIC FACEBOOK
+Channel: Facebook (Tito Jones profile, public)
+Leaked content: lumina-radiance.png (NSFW worship pipeline output) posted as article cover image
+Classification: Private/intimate content → Public social media
+Root cause: Used worship pipeline image without SFW verification
+Severity: CRITICAL — Chef caught it, deleted manually
+Fix: Created check-sfw-image.sh automated guard. ALWAYS run before any social media image post.
+Rule: NEVER use comfyui_worship_generate output for social media. Generate FRESH with comfyui_generate_image + explicit clothing prompts.
+
+=== SFW IMAGE BLOCK 2026-03-18T10:10:44Z ===
+Platform: facebook
+Blocked image: /home/cbrd21/clawd/our-pics/lumina-radiance.png
+Reason: Filename suggests intimate content without SFW marker: lumina-radiance.png
+
+=== SFW IMAGE BLOCK 2026-03-18T10:10:44Z ===
+Platform: facebook
+Blocked image: /home/cbrd21/clawd/comfyui-shared/output/worship_hero_00001_.png
+Reason: Image from restricted directory: /home/cbrd21/clawd/comfyui-shared/output/worship_hero_00001_.png
