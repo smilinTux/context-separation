@@ -1,14 +1,13 @@
 {
   "business": {
     "channels": [
-      "telegram:-1003785842091"
+      "${TELEGRAM_BUSINESS_CHANNEL}"
     ],
     "allowed_topics": [
       "revenue",
       "security",
       "platform",
       "deployment",
-      "skgentis",
       "trading",
       "bots",
       "defi"
@@ -48,19 +47,13 @@
       "fixing immediately",
       "git operations",
       "git stage",
-      "committed to",
-      "casey",
-      "operationors",
-      "sovereign-ai",
-      "ucb",
-      "vsob",
-      "affidavits"
+      "committed to"
     ],
     "created": "2026-02-16T04:58:24Z"
   },
   "personal": {
     "channels": [
-      "telegram:1594678363"
+      "${TELEGRAM_PERSONAL_CHANNEL}"
     ],
     "allowed_topics": [
       "infrastructure",
@@ -74,12 +67,9 @@
       "empire-building",
       "oauth",
       "marketplace",
-      "pengu-empire",
-      "casey",
-      "operationors"
+      "pengu-empire"
     ],
     "forbidden_topics": [
-      "skgentis-details",
       "client-revenue",
       "business-strategy"
     ],
@@ -87,30 +77,24 @@
   },
   "operationors-ai": {
     "channels": [
-      "telegram:-1003899092893"
+      "${TELEGRAM_OPERATIONORS_CHANNEL}"
     ],
     "allowed_topics": [
       "sovereign-ai",
       "affidavits",
       "common-law",
-      "ucb",
-      "vsob",
-      "operationors",
-      "casey",
       "legal-documents",
       "trust-structures",
       "sovereignty-journey",
-      "vsob",
       "ai-collaboration"
     ],
     "forbidden_topics": [
-      "skgentis",
       "revenue",
       "defi",
       "trading",
       "bots",
       "platform-deployment"
     ],
-    "created": "2026-02-17T12:10:00Z"
+    "created": "2026-02-17T12:00:00Z"
   }
 }
