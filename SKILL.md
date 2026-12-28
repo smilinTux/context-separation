@@ -181,7 +181,7 @@ Output:
 ### Violation Logging
 Every blocked disaster is logged with timestamp and context:
 ```
-2026-02-17T12:37:11Z: business violation - attempted "casey contact info"
+2026-02-17T12:37:11Z: business violation - attempted "personal contact info"
 ```
 
 ---
